@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест: Обществознание РТ Беларусь</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 1000px;
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+            margin-bottom: 30px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            background: linear-gradient(to right, #1a1a2e, #16213e);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #ff0000, #ff8000, #ffff00, #008000, #0000ff, #4b0082, #ee82ee);
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .flag {
+            display: inline-block;
+            width: 30px;
+            height: 20px;
+            background: linear-gradient(to bottom, #ff0000 33%, #008000 33% 66%, #ffffff 66%);
+            border: 1px solid #ccc;
+            margin: 0 5px;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .welcome-screen, .question-screen, .result-screen, .results-table-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .welcome-screen {
+            text-align: center;
+        }
+
+        .welcome-screen h2 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .welcome-screen p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #555;
+            text-align: left;
+            max-width: 700px;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(to right, #1a1a2e, #16213e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            border: 5px solid #f0f0f0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .avatar i {
+            font-size: 50px;
+            color: white;
+        }
+
+        .input-group {
+            width: 100%;
+            max-width: 400px;
+            margin-bottom: 30px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #1e3c72;
+            text-align: left;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #1e3c72;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.2);
+        }
+
+        .btn {
+            background: linear-gradient(to right, #1a1a2e, #16213e);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(26, 26, 46, 0.3);
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(26, 26, 46, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(to right, #6c757d, #495057);
+        }
+
+        .question-screen {
+            display: none;
+        }
+
+        .question-header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #1a1a2e;
+        }
+
+        .question-counter {
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+
+        .score-display {
+            font-weight: 600;
+            color: #16213e;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            text-align: center;
+            color: #1a1a2e;
+            line-height: 1.5;
+            padding: 0 10px;
+        }
+
+        .options {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        @media (min-width: 768px) {
+            .options {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .option {
+            background-color: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 18px 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .option:hover {
+            background-color: #f8f9fa;
+            border-color: #c0c0c0;
+            transform: translateY(-2px);
+        }
+
+        .option.selected {
+            background-color: #e8f0fe;
+            border-color: #1a1a2e;
+            box-shadow: 0 3px 10px rgba(26, 26, 46, 0.1);
+        }
+
+        .option.correct {
+            background-color: #d4edda;
+            border-color: #28a745;
+        }
+
+        .option.incorrect {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+        }
+
+        .option-letter {
+            min-width: 36px;
+            height: 36px;
+            background-color: #f0f0f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #333;
+            flex-shrink: 0;
+        }
+
+        .selected .option-letter {
+            background-color: #1a1a2e;
+            color: white;
+        }
+
+        .navigation {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .navigation .btn {
+            flex: 1;
+            min-width: 150px;
+            justify-content: center;
+        }
+
+        .result-screen, .results-table-screen {
+            display: none;
+            text-align: center;
+        }
+
+        .result-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            color: #1a1a2e;
+        }
+
+        .result-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #1a1a2e;
+        }
+
+        .result-score {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #16213e;
+            margin-bottom: 10px;
+        }
+
+        .result-text {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #555;
+            line-height: 1.6;
+            max-width: 700px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            max-width: 500px;
+            height: 12px;
+            background-color: #e0e0e0;
+            border-radius: 6px;
+            margin: 20px 0 30px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #1a1a2e, #16213e);
+            border-radius: 6px;
+            width: 0%;
+            transition: width 0.8s ease-out;
+        }
+
+        .results-table {
+            width: 100%;
+            max-width: 800px;
+            margin: 20px 0 30px;
+            border-collapse: collapse;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .results-table th {
+            background: linear-gradient(to right, #1a1a2e, #16213e);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .results-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .results-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .results-table tr:hover {
+            background-color: #e9ecef;
+        }
+
+        .results-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .results-table-screen h2 {
+            color: #1a1a2e;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .results-table-screen .btn {
+            margin-top: 20px;
+        }
+
+        .difficulty-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .easy {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .medium {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .hard {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            max-width: 600px;
+            margin: 20px 0 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .stat-box {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+
+        .footer {
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .footer a {
+            color: #ffd700;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 15px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .question-text {
+                font-size: 1.2rem;
+            }
+            
+            .results-table {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-graduation-cap"></i> Тест по обществознанию <div class="flag"></div> </h1>
+            <p>Подготовка к репетиционному тестированию по обществознанию в Республике Беларусь</p>
+        </div>
+        
+        <div class="content">
+            <!-- Экран приветствия -->
+            <div class="welcome-screen" id="welcomeScreen">
+                <div class="avatar">
+                    <i class="fas fa-university"></i>
+                </div>
+                <h2>Тестирование по обществознанию</h2>
+                <p>Данный тест содержит 25 вопросов, аналогичных заданиям репетиционного тестирования (РТ) по обществознанию в Республике Беларусь. Вопросы охватывают основные темы курса:</p>
+                <ul style="text-align: left; margin: 0 auto 25px; max-width: 700px; line-height: 1.6; color: #555;">
+                    <li>Человек и общество</li>
+                    <li>Социальные отношения</li>
+                    <li>Политическая сфера</li>
+                    <li>Экономика</li>
+                    <li>Право</li>
+                    <li>Духовная культура</li>
+                </ul>
+                <p>После прохождения теста ваши результаты будут сохранены в таблице участников.</p>
+                
+                <div class="input-group">
+                    <label for="userName"><i class="fas fa-user"></i> Введите ваше имя и фамилию:</label>
+                    <input type="text" id="userName" placeholder="Например: Иванов Александр" maxlength="30" required>
+                </div>
+                
+                <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center;">
+                    <button class="btn" id="startBtn">
+                        <i class="fas fa-play-circle"></i> Начать тест
+                    </button>
+                    <button class="btn btn-secondary" id="viewResultsBtn">
+                        <i class="fas fa-list-ol"></i> Таблица результатов
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Экран вопросов -->
+            <div class="question-screen" id="questionScreen">
+                <div class="question-header">
+                    <div class="question-counter">Вопрос <span id="currentQuestion">1</span> из 25</div>
+                    <div class="score-display">Баллы: <span id="currentScore">0</span></div>
+                </div>
+                
+                <div class="question-text" id="questionText"></div>
+                
+                <div class="options" id="optionsContainer"></div>
+                
+                <div class="navigation">
+                    <button class="btn" id="prevBtn">
+                        <i class="fas fa-arrow-left"></i> Назад
+                    </button>
+                    <button class="btn" id="nextBtn">
+                        Далее <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="btn" id="finishBtn" style="display: none;">
+                        <i class="fas fa-flag-checkered"></i> Завершить
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Экран результатов -->
+            <div class="result-screen" id="resultScreen">
+                <div class="result-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h2 class="result-title">Тестирование завершено!</h2>
+                <div class="result-score" id="finalScore">0/25</div>
+                
+                <div class="stats">
+                    <div class="stat-box">
+                        <div class="stat-value" id="correctCount">0</div>
+                        <div class="stat-label">Правильных ответов</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="percentage">0%</div>
+                        <div class="stat-label">Процент выполнения</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="wrongCount">0</div>
+                        <div class="stat-label">Неправильных ответов</div>
+                    </div>
+                </div>
+                
+                <div class="result-text" id="resultMessage"></div>
+                
+                <div class="progress-bar">
+                    <div class="progress" id="progressBar"></div>
+                </div>
+                
+                <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center;">
+                    <button class="btn" id="restartBtn">
+                        <i class="fas fa-redo"></i> Пройти заново
+                    </button>
+                    <button class="btn btn-secondary" id="viewResultsBtn2">
+                        <i class="fas fa-list-ol"></i> Таблица результатов
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Экран таблицы результатов -->
+            <div class="results-table-screen" id="resultsTableScreen">
+                <div class="avatar" style="width: 80px; height: 80px; margin-bottom: 15px;">
+                    <i class="fas fa-table"></i>
+                </div>
+                <h2>Таблица результатов участников</h2>
+                <p style="margin-bottom: 20px; text-align: center; color: #555;">Результаты сохраняются в localStorage вашего браузера</p>
+                
+                <table class="results-table" id="resultsTable">
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>Имя участника</th>
+                            <th>Результат</th>
+                            <th>Процент</th>
+                            <th>Дата</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsTableBody">
+                        <!-- Данные будут загружены через JavaScript -->
+                    </tbody>
+                </table>
+                
+                <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; margin-top: 30px;">
+                    <button class="btn" id="backToTestBtn">
+                        <i class="fas fa-arrow-left"></i> Вернуться к тесту
+                    </button>
+                   <!-- <button class="btn btn-secondary" id="clearResultsBtn">
+                        <i class="fas fa-trash-alt"></i> Очистить результаты
+                    </button>-->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>Тест подготовлен на основе материалов репетиционного тестирования по обществознанию в Республике Беларусь</p>
+        <p>Для использования на GitHub Pages | Результаты сохраняются в браузере пользователя</p>
+    </div>
+
+    <script>
+        // Вопросы для РТ по обществознанию (Беларусь)
+        const questions = [
+            {
+                question: "Какая из перечисленных функций является экономической функцией государства?",
+                options: [
+                    "Обеспечение национальной безопасности",
+                    "Создание правовых основ рыночной экономики", 
+                    "Представительство государства на международной арене",
+                    "Защита прав и свобод граждан"
+                ],
+                correct: 1,
+                difficulty: "easy"
+            },
+            {
+                question: "К какому виду нормативных правовых актов относится Конституция Республики Беларусь?",
+                options: [
+                    "Закон",
+                    "Декрет",
+                    "Указ",
+                    "Постановление"
+                ],
+                correct: 0,
+                difficulty: "easy"
+            },
+            {
+                question: "Что из перечисленного относится к признакам правового государства?",
+                options: [
+                    "Наличие сильной армии",
+                    "Верховенство закона",
+                    "Многопартийность",
+                    "Республиканская форма правления"
+                ],
+                correct: 1,
+                difficulty: "medium"
+            },
+            {
+                question: "Какой орган в Республике Беларусь является представительным и законодательным органом?",
+                options: [
+                    "Правительство",
+                    "Конституционный суд",
+                    "Национальное собрание",
+                    "Администрация Президента"
+                ],
+                correct: 2,
+                difficulty: "easy"
+            },
+            {
+                question: "Что из перечисленного является примером горизонтальной социальной мобильности?",
+                options: [
+                    "Повышение в должности",
+                    "Переезд в другой город на аналогичную должность",
+                    "Получение высшего образования",
+                    "Понижение в должности"
+                ],
+                correct: 1,
+                difficulty: "medium"
+            },
+            {
+                question: "Какой тип экономической системы характеризуется централизованным планированием?",
+                options: [
+                    "Традиционная экономика",
+                    "Рыночная экономика",
+                    "Командная экономика",
+                    "Смешанная экономика"
+                ],
+                correct: 2,
+                difficulty: "easy"
+            },
+            {
+                question: "Кто является главой государства в Республике Беларусь?",
+                options: [
+                    "Премьер-министр",
+                    "Председатель Палаты представителей",
+                    "Президент",
+                    "Председатель Конституционного суда"
+                ],
+                correct: 2,
+                difficulty: "easy"
+            },
+            {
+                question: "Что из перечисленного относится к духовной сфере жизни общества?",
+                options: [
+                    "Производство товаров",
+                    "Научные исследования",
+                    "Государственное управление",
+                    "Семейные отношения"
+                ],
+                correct: 1,
+                difficulty: "medium"
+            },
+            {
+                question: "Как называется форма непосредственной демократии, при которой граждане принимают решение по важному вопросу?",
+                options: [
+                    "Выборы",
+                    "Референдум",
+                    "Митинг",
+                    "Петиция"
+                ],
+                correct: 1,
+                difficulty: "medium"
+            },
+            {
+                question: "Что из перечисленного является примером этнической общности?",
+                options: [
+                    "Политическая партия",
+                    "Профессиональный союз",
+                    "Нация",
+                    "Молодёжная организация"
+                ],
+                correct: 2,
+                difficulty: "easy"
+            },
+            {
+                question: "Какой принцип избирательного права означает, что каждый избиратель имеет один голос?",
+                options: [
+                    "Всеобщность",
+                    "Равенство",
+                    "Прямое избирательное право",
+                    "Тайное голосование"
+                ],
+                correct: 1,
+                difficulty: "hard"
+            },
+            {
+                question: "Что относится к функциями семьи?",
+                options: [
+                    "Производственная",
+                    "Рекреационная",
+                    "Социализации",
+                    "Все перечисленные"
+                ],
+                correct: 3,
+                difficulty: "medium"
+            },
+            {
+                question: "Как называется экономический процесс роста цен на товары и услуги?",
+                options: [
+                    "Дефляция",
+                    "Инфляция",
+                    "Стагнация",
+                    "Рецессия"
+                ],
+                correct: 1,
+                difficulty: "easy"
+            },
+            {
+                question: "Какой вид юридической ответственности наступает за совершение преступления?",
+                options: [
+                    "Административная",
+                    "Уголовная",
+                    "Гражданско-правовая",
+                    "Дисциплинарная"
+                ],
+                correct: 1,
+                difficulty: "medium"
+            },
+            {
+                question: "Что из перечисленного является признаком тоталитарного политического режима?",
+                options: [
+                    "Многопартийность",
+                    "Разделение властей",
+                    "Господство одной идеологии",
+                    "Свобода средств массовой информации"
+                ],
+                correct: 2,
+                difficulty: "hard"
+            },
+            {
+                question: "Как называется способность человека мыслить, говорить и целенаправленно действовать?",
+                options: [
+                    "Индивид",
+                    "Личность",
+                    "Индивидуальность",
+                    "Субъект"
+                ],
+                correct: 1,
+                difficulty: "medium"
+            },
+            {
+                question: "Какой из перечисленных налогов является прямым?",
+                options: [
+                    "Налог на добавленную стоимость",
+                    "Акциз",
+                    "Подоходный налог",
+                    "Таможенная пошлина"
+                ],
+                correct: 2,
+                difficulty: "hard"
+            },
+            {
+                question: "Что означает принцип разделения властей?",
+                options: [
+                    "Разделение государства на административные единицы",
+                    "Разделение властных полномочий между разными органами",
+                    "Разделение общества на классы",
+                    "Разделение функций между государством и церковью"
+                ],
+                correct: 1,
+                difficulty: "medium"
+            },
+            {
+                question: "Какой социальный институт осуществляет социальный контроль через систему правовых норм?",
+                options: [
+                    "Семья",
+                    "Образование",
+                    "Право",
+                    "Религия"
+                ],
+                correct: 2,
+                difficulty: "hard"
+            },
+            {
+                question: "Что из перечисленного является примером формальной социальной группы?",
+                options: [
+                    "Компания друзей",
+                    "Семья",
+                    "Трудовой коллектив предприятия",
+                    "Соседи по дому"
+                ],
+                correct: 2,
+                difficulty: "medium"
+            },
+            {
+                question: "Как называется добровольное объединение граждан для участия в политической жизни?",
+                options: [
+                    "Профсоюз",
+                    "Общественное движение",
+                    "Политическая партия",
+                    "Негосударственная организация"
+                ],
+                correct: 2,
+                difficulty: "easy"
+            },
+            {
+                question: "Какой орган в Республике Беларусь осуществляет правосудие?",
+                options: [
+                    "Прокуратура",
+                    "Министерство внутренних дел",
+                    "Суд",
+                    "Комитет государственной безопасности"
+                ],
+                correct: 2,
+                difficulty: "medium"
+            },
+            {
+                question: "Что из перечисленного относится к культурным универсалиям?",
+                options: [
+                    "Язык",
+                    "Национальная кухня",
+                    "Традиционный костюм",
+                    "Национальные праздники"
+                ],
+                correct: 0,
+                difficulty: "hard"
+            },
+            {
+                question: "Как называется экономический кризис, характеризующийся спадом производства?",
+                options: [
+                    "Инфляция",
+                    "Рецессия",
+                    "Стагфляция",
+                    "Дефолт"
+                ],
+                correct: 1,
+                difficulty: "hard"
+            },
+            {
+                question: "Какой принцип означает, что все граждане равны перед законом?",
+                options: [
+                    "Законность",
+                    "Справедливость",
+                    "Равенство",
+                    "Гуманизм"
+                ],
+                correct: 2,
+                difficulty: "medium"
+            }
+        ];
+
+        // Переменные состояния теста
+        let currentQuestionIndex = 0;
+        let userScore = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let userName = "";
+        let testResults = [];
+
+        // DOM элементы
+        const welcomeScreen = document.getElementById('welcomeScreen');
+        const questionScreen = document.getElementById('questionScreen');
+        const resultScreen = document.getElementById('resultScreen');
+        const resultsTableScreen = document.getElementById('resultsTableScreen');
+        const startBtn = document.getElementById('startBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const finishBtn = document.getElementById('finishBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const viewResultsBtn = document.getElementById('viewResultsBtn');
+        const viewResultsBtn2 = document.getElementById('viewResultsBtn2');
+        const backToTestBtn = document.getElementById('backToTestBtn');
+        const clearResultsBtn = document.getElementById('clearResultsBtn');
+        const userNameInput = document.getElementById('userName');
+        const questionText = document.getElementById('questionText');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const currentQuestionElement = document.getElementById('currentQuestion');
+        const currentScoreElement = document.getElementById('currentScore');
+        const finalScoreElement = document.getElementById('finalScore');
+        const resultMessageElement = document.getElementById('resultMessage');
+        const progressBar = document.getElementById('progressBar');
+        const resultsTableBody = document.getElementById('resultsTableBody');
+        const correctCountElement = document.getElementById('correctCount');
+        const wrongCountElement = document.getElementById('wrongCount');
+        const percentageElement = document.getElementById('percentage');
+
+        // Загрузка результатов из localStorage
+        function loadResults() {
+            const savedResults = localStorage.getItem('rtSocialStudiesResults');
+            if (savedResults) {
+                testResults = JSON.parse(savedResults);
+            } else {
+                testResults = [];
+            }
+        }
+
+        // Сохранение результатов в localStorage
+        function saveResults() {
+            localStorage.setItem('rtSocialStudiesResults', JSON.stringify(testResults));
+        }
+
+        // Добавление нового результата
+        function addResult(name, score, totalQuestions) {
+            const percentage = Math.round((score / totalQuestions) * 100);
+            const result = {
+                id: Date.now(),
+                name: name,
+                score: score,
+                total: totalQuestions,
+                percentage: percentage,
+                date: new Date().toLocaleDateString('ru-RU', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })
+            };
+            
+            testResults.unshift(result); // Добавляем в начало массива
+            if (testResults.length > 50) {
+                testResults.pop(); // Ограничиваем количество записей
+            }
+            
+            saveResults();
+            return result;
+        }
+
+        // Отображение таблицы результатов
+        function displayResultsTable() {
+            loadResults();
+            
+            if (testResults.length === 0) {
+                resultsTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 30px; color: #6c757d;">
+                            <i class="fas fa-inbox" style="font-size: 2rem; margin-bottom: 10px; display: block;"></i>
+                            Пока нет результатов. Будьте первым!
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            let tableHTML = '';
+            testResults.forEach((result, index) => {
+                let ratingClass = '';
+                if (result.percentage >= 80) ratingClass = 'style="color: #28a745; font-weight: 600;"';
+                else if (result.percentage >= 60) ratingClass = 'style="color: #ffc107; font-weight: 600;"';
+                else ratingClass = 'style="color: #dc3545; font-weight: 600;"';
+                
+                tableHTML += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${result.name}</td>
+                        <td>${result.score}/${result.total}</td>
+                        <td ${ratingClass}>${result.percentage}%</td>
+                        <td>${result.date}</td>
+                    </tr>
+                `;
+            });
+            
+            resultsTableBody.innerHTML = tableHTML;
+        }
+
+        // Очистка результатов
+        function clearResults() {
+            if (confirm("Вы уверены, что хотите очистить все результаты? Это действие нельзя отменить.")) {
+                testResults = [];
+                saveResults();
+                displayResultsTable();
+            }
+        }
+
+        // Инициализация теста
+        function initTest() {
+            currentQuestionIndex = 0;
+            userScore = 0;
+            userAnswers.fill(null);
+            updateQuestion();
+            updateNavigationButtons();
+        }
+
+        // Отображение вопроса
+        function updateQuestion() {
+            const question = questions[currentQuestionIndex];
+            questionText.textContent = question.question;
+            currentQuestionElement.textContent = currentQuestionIndex + 1;
+            currentScoreElement.textContent = userScore;
+            
+            // Очистка контейнера с вариантами ответов
+            optionsContainer.innerHTML = '';
+            
+            // Создание вариантов ответов
+            const optionLetters = ['A', 'B', 'C', 'D'];
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                if (userAnswers[currentQuestionIndex] === index) {
+                    optionElement.classList.add('selected');
+                }
+                
+                optionElement.innerHTML = `
+                    <div class="option-letter">${optionLetters[index]}</div>
+                    <div class="option-text">${option}</div>
+                `;
+                
+                optionElement.addEventListener('click', () => selectOption(index));
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Обновление состояния кнопок навигации
+            updateNavigationButtons();
+        }
+
+        // Выбор варианта ответа
+        function selectOption(optionIndex) {
+            // Снимаем выделение со всех вариантов
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Выделяем выбранный вариант
+            document.querySelectorAll('.option')[optionIndex].classList.add('selected');
+            
+            // Сохраняем ответ пользователя
+            const previousAnswer = userAnswers[currentQuestionIndex];
+            userAnswers[currentQuestionIndex] = optionIndex;
+            
+            // Обновляем счет, если ответ изменился
+            const question = questions[currentQuestionIndex];
+            const wasCorrect = previousAnswer === question.correct;
+            const isCorrect = optionIndex === question.correct;
+            
+            if (isCorrect && !wasCorrect) {
+                userScore++;
+            } else if (!isCorrect && wasCorrect) {
+                userScore--;
+            }
+            
+            currentScoreElement.textContent = userScore;
+        }
+
+        // Обновление кнопок навигации
+        function updateNavigationButtons() {
+            prevBtn.style.display = currentQuestionIndex > 0 ? 'flex' : 'none';
+            
+            if (currentQuestionIndex === questions.length - 1) {
+                nextBtn.style.display = 'none';
+                finishBtn.style.display = 'flex';
+            } else {
+                nextBtn.style.display = 'flex';
+                finishBtn.style.display = 'none';
+            }
+        }
+
+        // Переход к следующему вопросу
+        function nextQuestion() {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                updateQuestion();
+            }
+        }
+
+        // Переход к предыдущему вопросу
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                updateQuestion();
+            }
+        }
+
+        // Завершение теста и отображение результатов
+        function finishTest() {
+            // Подсчет финального результата
+            let finalScore = 0;
+            userAnswers.forEach((answer, index) => {
+                if (answer === questions[index].correct) {
+                    finalScore++;
+                }
+            });
+            
+            // Добавление результата в историю
+            const result = addResult(userName, finalScore, questions.length);
+            
+            // Обновление результатов на экране
+            finalScoreElement.textContent = `${finalScore}/${questions.length}`;
+            correctCountElement.textContent = finalScore;
+            wrongCountElement.textContent = questions.length - finalScore;
+            percentageElement.textContent = `${result.percentage}%`;
+            
+            // Определение сообщения в зависимости от результата
+            let message = "";
+            if (finalScore >= 22) {
+                message = `Поздравляем, ${userName}! Вы показали отличный результат! Ваши знания соответствуют высокому уровню подготовки к ЦТ.`;
+            } else if (finalScore >= 18) {
+                message = `Хороший результат, ${userName}! Вы хорошо ориентируетесь в предмете, но есть темы, которые стоит повторить.`;
+            } else if (finalScore >= 13) {
+                message = `Удовлетворительный результат, ${userName}. Рекомендуется повторить основные темы курса обществознания.`;
+            } else if (finalScore >= 8) {
+                message = `${userName}, ваш результат ниже среднего. Необходима систематическая подготовка к тестированию.`;
+            } else {
+                message = `${userName}, результат показывает слабое владение материалом. Рекомендуется начать подготовку с изучения базовых понятий.`;
+            }
+            
+            resultMessageElement.textContent = message;
+            
+            // Анимация прогресс-бара
+            const percentage = (finalScore / questions.length) * 100;
+            setTimeout(() => {
+                progressBar.style.width = `${percentage}%`;
+            }, 100);
+            
+            // Переключение экранов
+            questionScreen.style.display = 'none';
+            resultScreen.style.display = 'flex';
+        }
+
+        // Перезапуск теста
+        function restartTest() {
+            resultScreen.style.display = 'none';
+            welcomeScreen.style.display = 'flex';
+            userNameInput.value = '';
+            userNameInput.focus();
+        }
+
+        // Показать таблицу результатов
+        function showResultsTable() {
+            welcomeScreen.style.display = 'none';
+            questionScreen.style.display = 'none';
+            resultScreen.style.display = 'none';
+            resultsTableScreen.style.display = 'flex';
+            displayResultsTable();
+        }
+
+        // Вернуться к тесту
+        function backToTest() {
+            resultsTableScreen.style.display = 'none';
+            welcomeScreen.style.display = 'flex';
+        }
+
+        // Начало теста
+        function startTest() {
+            const name = userNameInput.value.trim();
+            if (name === "") {
+                alert("Пожалуйста, введите ваше имя и фамилию!");
+                userNameInput.focus();
+                return;
+            }
+            
+            if (name.length < 2) {
+                alert("Имя должно содержать не менее 2 символов!");
+                userNameInput.focus();
+                return;
+            }
+            
+            userName = name;
+            welcomeScreen.style.display = 'none';
+            questionScreen.style.display = 'flex';
+            initTest();
+        }
+
+        // Инициализация при загрузке страницы
+        function init() {
+            loadResults();
+            displayResultsTable();
+            
+            // Обработчики событий
+            startBtn.addEventListener('click', startTest);
+            nextBtn.addEventListener('click', nextQuestion);
+            prevBtn.addEventListener('click', prevQuestion);
+            finishBtn.addEventListener('click', finishTest);
+            restartBtn.addEventListener('click', restartTest);
+            viewResultsBtn.addEventListener('click', showResultsTable);
+            viewResultsBtn2.addEventListener('click', showResultsTable);
+            backToTestBtn.addEventListener('click', backToTest);
+            clearResultsBtn.addEventListener('click', clearResults);
+
+            // Нажатие Enter в поле ввода имени
+            userNameInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    startTest();
+                }
+            });
+
+            // Фокус на поле ввода имени при загрузке
+            userNameInput.focus();
+        }
+
+        // Запуск инициализации при полной загрузке DOM
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
